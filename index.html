@@ -1373,7 +1373,9 @@
         const CLOUD_PREFIX = "bl_pratas_v2";
         const CLOUD_GET = `https://keyvalue.immanuel.co/api/KeyVal/GetValue/${CLOUD_APP_KEY}/`;
         const CLOUD_SET = `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${CLOUD_APP_KEY}/`;
-        const CLOUD_CHUNK_SIZE = 850;
+        const CLOUD_CHUNK_SIZE = 500;
+        const CLOUD_RETRIES = 4;
+        const CLOUD_RETRY_DELAY = 700;
         let cloudBusy = false;
         let cloudMeta = null;
 
@@ -1386,13 +1388,24 @@
             try { return JSON.parse(text); } catch (_) { return text; }
         }
 
+        function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
         async function cloudGet(key) {
-            const res = await fetch(CLOUD_GET + encodeURIComponent(key) + '?t=' + Date.now(), {
-                method: 'GET',
-                cache: 'no-store'
-            });
-            if (!res.ok) throw new Error('Falha ao ler a nuvem: ' + res.status);
-            return unwrapCloudValue(await res.text());
+            let lastError = null;
+            for (let attempt = 1; attempt <= CLOUD_RETRIES; attempt++) {
+                try {
+                    const res = await fetch(CLOUD_GET + encodeURIComponent(key) + '?t=' + Date.now(), {
+                        method: 'GET',
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) throw new Error('Falha ao ler a nuvem: HTTP ' + res.status);
+                    return unwrapCloudValue(await res.text());
+                } catch (err) {
+                    lastError = err;
+                    if (attempt < CLOUD_RETRIES) await sleep(CLOUD_RETRY_DELAY * attempt);
+                }
+            }
+            throw lastError || new Error('Falha ao ler a nuvem.');
         }
 
         async function cloudSet(key, value) {
@@ -1400,12 +1413,23 @@
             if (stringValue.length > 1024) {
                 throw new Error('Valor maior que o limite da nuvem.');
             }
-            const res = await fetch(CLOUD_SET + encodeURIComponent(key) + '/' + encodeURIComponent(stringValue), {
-                method: 'POST',
-                cache: 'no-store'
-            });
-            if (!res.ok) throw new Error('Falha ao salvar na nuvem: ' + res.status);
-            return true;
+            let lastError = null;
+            for (let attempt = 1; attempt <= CLOUD_RETRIES; attempt++) {
+                try {
+                    const url = CLOUD_SET + encodeURIComponent(key) + '/' + encodeURIComponent(stringValue);
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        body: '',
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) throw new Error('Falha ao salvar na nuvem: HTTP ' + res.status);
+                    return true;
+                } catch (err) {
+                    lastError = err;
+                    if (attempt < CLOUD_RETRIES) await sleep(CLOUD_RETRY_DELAY * attempt);
+                }
+            }
+            throw lastError || new Error('Falha ao salvar na nuvem.');
         }
 
         function splitCloudData(value) {
@@ -2115,7 +2139,7 @@
                 products = products.filter(p => p.id !== newProd.id);
                 btn.disabled = false;
                 btn.innerText = "Salvar e Publicar na Nuvem";
-                showToast("Não foi possível publicar. Verifique a internet e tente novamente.");
+                showToast("Não foi possível publicar agora. Aguarde alguns segundos e tente novamente.");
                 return;
             }
             renderProducts();
