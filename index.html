@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BL PRATAS | Joalheria em Prata 925</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-beige: #F7F3EE;
+            --bg-card: #FFFFFF;
+            --accent-dark: #1A1615;
+            --accent-warm: #E6DCD1;
+            --accent-gold: #C5A376;
+            --accent-gold-glow: #F2D2A2;
+            --text-title: #181413;
+            --text-body: #544A44;
+            --text-muted: #8C8077;
+            --status-pending: #F39C12;
+            --status-transit: #2980B9;
+            --status-delivered: #27AE60;
+            --status-rejected: #E74C3C;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-beige);
+            color: var(--text-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .luxury-font {
+            font-family: 'Cinzel', serif;
+            color: var(--text-title);
+            letter-spacing: 0.5px;
+        }
+
+        /* BARRA SUPERIOR */
+        .top-announcement {
+            background: var(--accent-dark);
+            color: #FAF5F0;
+            font-size: 0.72rem;
+            text-align: center;
+            padding: 8px 15px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(247, 243, 238, 0.95);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            border-bottom: 1px solid var(--accent-warm);
+            padding: 12px 20px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-dark);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .brand-logo i { color: var(--accent-gold); }
+
+        .cloud-indicator {
+            font-size: 0.72rem;
+            color: #27AE60;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            background: rgba(39, 174, 96, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(39, 174, 96, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cloud-indicator:hover {
+            background: rgba(39, 174, 96, 0.2);
+        }
+
+        .cloud-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: #27AE60;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7);
+            animation: pulse-green 1.8s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(39, 174, 96, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            color: var(--accent-dark);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .header-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-gold);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent-dark);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-beige);
+        }
+
+        /* HERO BANNER */
+        .hero {
+            text-align: center;
+            padding: 35px 20px 20px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent-warm);
+            color: var(--accent-dark);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.7rem, 4vw, 2.7rem);
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* BUSCA & FILTROS */
+        .controls-section {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            padding: 0 20px;
+        }
+
+        .search-bar-wrap {
+            position: relative;
+            max-width: 580px;
+            margin: 0 auto 16px;
+        }
+
+        .search-bar-wrap input {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            padding: 13px 20px 13px 44px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--text-title);
+            outline: none;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .search-bar-wrap input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(197, 163, 118, 0.2);
+        }
+
+        .search-bar-wrap i {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 2px 12px;
+            scrollbar-width: none;
+        }
+        .categories-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-body);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: var(--accent-dark);
+            color: #FFFFFF;
+            border-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* GRID DE PRODUTOS */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+        }
+
+        @media(min-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 24px;
+            }
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            border: 1px solid rgba(230, 220, 209, 0.9);
+            box-shadow: 0 8px 25px rgba(26, 22, 21, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(26, 22, 21, 0.08);
+            border-color: var(--accent-gold);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: rgba(26, 22, 21, 0.88);
+            color: #FAF5F0;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 8px;
+            letter-spacing: 0.8px;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+        }
+
+        .img-wrap {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #F4EDE4;
+        }
+
+        @media(min-width: 768px) {
+            .img-wrap { height: 220px; }
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img { transform: scale(1.06); }
+
+        .product-info { padding: 12px 2px 6px; }
+
+        .prod-cat {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .prod-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin: 3px 0 5px;
+            color: var(--text-title);
+            line-height: 1.3;
+        }
+
+        .prod-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+        }
+
+        .btn-add-cart {
+            background: var(--bg-beige);
+            border: 1px solid var(--accent-warm);
+            color: var(--accent-dark);
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+
+        .btn-add-cart:hover {
+            background: var(--accent-dark);
+            color: #FFFFFF;
+            border-color: var(--accent-dark);
+        }
+
+        /* DRAWER LATERAL DO CARRINHO */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .drawer-overlay.active { display: flex; }
+
+        .drawer-content {
+            background: #FAF7F2;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            animation: slideLeft 0.28s ease-out;
+        }
+
+        @keyframes slideLeft {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .drawer-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--accent-warm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+        }
+
+        .drawer-body {
+            padding: 18px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            background: #FFFFFF;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--accent-warm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item img {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 0.83rem; color: var(--text-title); margin-bottom: 3px; }
+        .cart-item-info span { font-weight: 700; color: var(--accent-dark); font-size: 0.88rem; }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-beige);
+            border-radius: 16px;
+            padding: 2px 7px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--accent-dark);
+        }
+
+        .drawer-footer {
+            padding: 18px;
+            background: #FFFFFF;
+            border-top: 1px solid var(--accent-warm);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-title);
+            margin-bottom: 14px;
+        }
+
+        .form-checkout {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+
+        .form-checkout input, .form-checkout select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--accent-warm);
+            border-radius: 10px;
+            font-size: 0.84rem;
+            background: #FAF7F2;
+            outline: none;
+        }
+
+        .btn-proceed-order {
+            background: var(--accent-dark);
+            color: #FAF5F0;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-proceed-order:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+
+        /* MODAL SELECIONE UM ATENDENTE */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 8, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .attendant-screen-card {
+            background: #141312;
+            width: 100%;
+            max-width: 410px;
+            border-radius: var(--radius-lg);
+            border: 1px solid #332B25;
+            padding: 24px 20px;
+            color: #FFFFFF;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            animation: popUp 0.25s ease-out;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-dark-btn {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            color: #9E9289;
+            font-size: 1.3rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .attendant-header {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 22px;
+        }
+
+        .attendant-header .icon-top {
+            font-size: 1.8rem;
+            color: #E6DCD1;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .attendant-header h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: 0.3px;
+        }
+
+        .attendant-header p {
+            color: #A3978E;
+            font-size: 0.82rem;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+
+        .order-summary-box {
+            background: #1F1D1B;
+            border: 1px solid #38312B;
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .order-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .order-summary-row:last-child {
+            margin-bottom: 0;
+            padding-top: 10px;
+            border-top: 1px solid #332B25;
+        }
+
+        .summary-label { color: #D6CBC2; font-weight: 600; }
+        .summary-value { color: #FFFFFF; font-weight: 700; }
+
+        .code-highlight {
+            color: #2ECC71;
+            font-family: monospace;
+            letter-spacing: 1px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .total-highlight {
+            color: #2ECC71;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .attendants-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            max-height: 270px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .attendant-btn {
+            background: linear-gradient(90deg, #24201D 0%, #302A24 60%, rgba(197, 163, 118, 0.4) 100%);
+            border: 1.5px solid #6E573F;
+            border-radius: 14px;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            width: 100%;
+        }
+
+        .attendant-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-gold-glow);
+            box-shadow: 0 4px 18px rgba(197, 163, 118, 0.25);
+            background: linear-gradient(90deg, #2D2723 0%, #3D342C 60%, rgba(197, 163, 118, 0.6) 100%);
+        }
+
+        .attendant-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .attendant-btn-left i {
+            color: #2ECC71;
+            font-size: 1.35rem;
+        }
+
+        .attendant-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .attendant-info span {
+            font-size: 0.72rem;
+            color: #E2C092;
+            font-weight: 600;
+        }
+
+        .attendant-arrow {
+            color: #E2C092;
+            font-size: 0.95rem;
+        }
+
+        /* PAINEL DO DONO / ADMIN MODAL */
+        .admin-modal-card {
+            background: #FAF7F2;
+            width: 100%;
+            max-width: 650px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--accent-warm);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+            overflow: hidden;
+        }
+
+        .admin-header-box {
+            padding: 18px 22px;
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--accent-warm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-icon-circle {
+            width: 42px;
+            height: 42px;
+            background: var(--accent-dark);
+            color: #FFFFFF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .admin-body {
+            padding: 18px 22px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-card {
+            background: #FFFFFF;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid var(--accent-warm);
+            text-align: center;
+        }
+
+        .kpi-number {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+        }
+
+        .kpi-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .admin-menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .admin-action-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            padding: 15px 12px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .admin-action-btn i {
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+        }
+
+        .admin-action-btn:hover {
+            background: var(--accent-dark);
+            color: #FFFFFF;
+            border-color: var(--accent-dark);
+        }
+        .admin-action-btn:hover i { color: #FFFFFF; }
+
+        .admin-tab { display: none; }
+        .admin-tab.active { display: block; }
+
+        .btn-back-menu {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+
+        /* Cartão de Pedido */
+        .order-card-admin {
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+        }
+
+        .order-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed var(--accent-warm);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .order-status-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .status-pending { background: #FEF5E7; color: #D35400; border: 1px solid #FAD7A0; }
+        .status-transit { background: #EBF5FB; color: #2980B9; border: 1px solid #AED6F1; }
+        .status-delivered { background: #EAFAF1; color: #27AE60; border: 1px solid #A9DFBF; }
+        .status-rejected { background: #FDEDEC; color: #C0392B; border: 1px solid #F5B7B1; }
+
+        .order-stock-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--accent-warm);
+        }
+
+        .btn-status-act {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .btn-act-transit { background: #2980B9; color: #fff; }
+        .btn-act-confirm-delivery { background: #27AE60; color: #fff; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.25); }
+        .btn-act-reject { background: #E74C3C; color: #fff; }
+        .btn-act-whatsapp { background: #25D366; color: #fff; text-decoration: none; }
+
+        .btn-status-act:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-title);
+            text-transform: uppercase;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .btn-primary-admin {
+            background: var(--accent-dark);
+            color: #FAF5F0;
+            border: none;
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-primary-admin:hover { background: #000; }
+
+        .admin-item-row {
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* BENEFÍCIOS & FOOTER */
+        .benefits-banner {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .benefit-item {
+            background: #FFFFFF;
+            border: 1px solid var(--accent-warm);
+            padding: 18px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .benefit-item i {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .benefit-item h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+        .benefit-item p { font-size: 0.75rem; color: var(--text-muted); }
+
+        footer {
+            background: var(--accent-dark);
+            color: #FAF5F0;
+            text-align: center;
+            padding: 26px 20px;
+            font-size: 0.82rem;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--accent-dark);
+            color: #FFFFFF;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            z-index: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Aviso Superior -->
+    <div class="top-announcement">
+        💎 Prata 925 Legítima • Garantia Vitalícia do Metal • Enviamos para Todo o Brasil
+    </div>
+
+    <!-- Header Principal -->
+    <header>
+        <div class="header-content">
+            <div class="brand-logo" onclick="location.reload()">
+                <i class="fa-solid fa-gem"></i> BL PRATAS
+            </div>
+
+            <div class="header-actions">
+                <div class="cloud-indicator" id="cloudIndicator" onclick="manualSyncPrompt()" title="Clique para sincronizar agora">
+                    <span class="cloud-pulse"></span>
+                    <span id="cloudStatusText">Ao Vivo</span>
+                </div>
+                <button class="header-btn" onclick="openAdminSecurity()" title="Painel do Dono">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </button>
+                <button class="header-btn" onclick="toggleCart(true)" title="Sacola">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cartCountBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <span class="hero-tag">Coleção Premium</span>
+        <h1>Joias Finas em Prata 925</h1>
+        <p>Autenticidade garantida, brilho duradouro e confirmação na entrega.</p>
+    </section>
+
+    <!-- Filtros & Busca -->
+    <section class="controls-section">
+        <div class="search-bar-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Buscar anel, colar, pulseira, corrente..." oninput="handleSearch()">
+        </div>
+
+        <div class="categories-scroll" id="categoriesBar"></div>
+    </section>
+
+    <!-- Vitrine de Produtos -->
+    <main class="products-section">
+        <div class="products-grid" id="productsDisplay"></div>
+    </main>
+
+    <!-- Benefícios -->
+    <section class="benefits-banner">
+        <div class="benefit-item">
+            <i class="fa-solid fa-certificate"></i>
+            <h4>Prata 925 Legítima</h4>
+            <p>Certificado de autenticidade vitalício.</p>
+        </div>
+        <div class="benefit-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <h4>Atendimento VIP</h4>
+            <p>WhatsApp direto: (81) 98557-6281</p>
+        </div>
+        <div class="benefit-item">
+            <i class="fa-solid fa-house-chimney-check"></i>
+            <h4>Entrega Confirmada</h4>
+            <p>Confirmação após recebimento na sua casa.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>BL PRATAS</strong> &copy; Joalheria em Prata de Lei 925</p>
+        <p style="opacity: 0.6; font-size: 0.75rem; margin-top: 4px;">WhatsApp Central: (81) 98557-6281</p>
+    </footer>
+
+    <!-- DRAWER: SACOLA / DADOS -->
+    <div class="drawer-overlay" id="cartDrawer" onclick="if(event.target === this) toggleCart(false)">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3 class="luxury-font" style="font-size: 1.05rem;"><i class="fa-solid fa-bag-shopping"></i> Sua Sacola</h3>
+                <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-muted);">&times;</button>
+            </div>
+
+            <div class="drawer-body" id="cartItemsList"></div>
+
+            <div class="drawer-footer" id="cartFooterArea">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="cartTotalPrice">R$ 0,00</span>
+                </div>
+
+                <div class="form-checkout">
+                    <input type="text" id="custName" placeholder="Seu Nome Completo *" required>
+                    <input type="tel" id="custPhone" placeholder="Seu WhatsApp com DDD *" required>
+                    <input type="text" id="custAddress" placeholder="Endereço de Entrega (Rua, Nº, Bairro) *" required>
+                    <select id="custPayment">
+                        <option value="PIX (Chave ou QR Code)">Pagamento via PIX</option>
+                        <option value="Cartão de Crédito / Débito">Cartão de Crédito / Débito</option>
+                        <option value="Dinheiro na Entrega">Dinheiro na Entrega</option>
+                    </select>
+                </div>
+
+                <button class="btn-proceed-order" onclick="openAttendantModal()">
+                    <i class="fa-solid fa-arrow-right"></i> Escolher Atendente & Finalizar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SELEÇÃO DE ATENDENTE -->
+    <div class="modal-overlay" id="attendantModal">
+        <div class="attendant-screen-card">
+            <button class="close-dark-btn" onclick="closeModal('attendantModal')">&times;</button>
+            
+            <div class="attendant-header">
+                <div class="icon-top"><i class="fa-solid fa-users"></i></div>
+                <h2>Selecione um Atendente</h2>
+                <p>Escolha um atendente para enviar seu pedido via WhatsApp</p>
+            </div>
+
+            <div class="order-summary-box">
+                <div class="order-summary-row">
+                    <span class="summary-label">Pedido:</span>
+                    <span class="summary-value code-highlight" id="modalOrderCode">BL00000000</span>
+                </div>
+                <div class="order-summary-row">
+                    <span class="summary-label">Cliente:</span>
+                    <span class="summary-value" id="modalCustomerName">Nome</span>
+                </div>
+                <div class="order-summary-row">
+                    <span class="summary-label">Itens:</span>
+                    <span class="summary-value" id="modalTotalItems">1</span>
+                </div>
+                <div class="order-summary-row">
+                    <span class="summary-label">Total:</span>
+                    <span class="summary-value total-highlight" id="modalTotalPrice">R$ 0,00</span>
+                </div>
+            </div>
+
+            <div class="attendants-list" id="attendantsContainer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: LOGIN DO DONO -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="admin-modal-card" style="max-width: 360px;">
+            <div class="admin-header-box">
+                <div class="admin-title">
+                    <div class="admin-icon-circle"><i class="fa-solid fa-lock"></i></div>
+                    <div>
+                        <h3 style="font-size: 1rem;">Acesso do Dono</h3>
+                        <p style="font-size: 0.72rem; color:var(--text-muted);">Digite a senha de administrador</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('loginModal')" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+            </div>
+            <div class="admin-body">
+                <div class="form-group">
+                    <label>Senha Secreta</label>
+                    <input type="password" id="adminPassInput" placeholder="Digite a senha..." autofocus>
+                </div>
+                <button class="btn-primary-admin" onclick="verifyAdminPassword()">Entrar no Painel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PAINEL DO DONO -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="admin-modal-card">
+            
+            <div class="admin-header-box">
+                <div class="admin-title">
+                    <div class="admin-icon-circle"><i class="fa-solid fa-user-shield"></i></div>
+                    <div>
+                        <h3 style="font-size: 1.05rem;">PAINEL DO DONO | BL PRATAS</h3>
+                        <p style="font-size: 0.72rem; color:var(--text-muted);">Sincronização em Nuvem em Tempo Real</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('adminModal')" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">&times;</button>
+            </div>
+
+            <div class="admin-body">
+                
+                <!-- MENU PRINCIPAL -->
+                <div class="admin-tab active" id="tab-admin-home">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-number" id="kpiOrders">0</div>
+                            <div class="kpi-label">Pedidos</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-number" id="kpiProducts">0</div>
+                            <div class="kpi-label">Joias</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-number" id="kpiRevenue">R$ 0</div>
+                            <div class="kpi-label">Total Entregue</div>
+                        </div>
+                    </div>
+
+                    <div class="admin-menu-grid">
+                        <button class="admin-action-btn" onclick="openAdminTab('tab-orders')">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                            <span>Pedidos & Entregas</span>
+                        </button>
+                        <button class="admin-action-btn" onclick="openAdminTab('tab-attendants')">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Atendentes (81) 98557-6281</span>
+                        </button>
+                        <button class="admin-action-btn" onclick="openAdminTab('tab-new-product')">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            <span>Cadastrar Nova Joia</span>
+                        </button>
+                        <button class="admin-action-btn" onclick="openAdminTab('tab-manage-products')">
+                            <i class="fa-solid fa-gem"></i>
+                            <span>Joias Cadastradas</span>
+                        </button>
+                        <button class="admin-action-btn" onclick="openAdminTab('tab-categories')">
+                            <i class="fa-solid fa-tags"></i>
+                            <span>Categorias</span>
+                        </button>
+                        <button class="admin-action-btn" onclick="forceCloudFullSync()">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Forçar Envio Nuvem</span>
+                        </button>
+                    </div>
+
+                    <button class="btn-primary-admin" style="background:#C0392B; margin-top:16px;" onclick="closeModal('adminModal')">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sair do Painel
+                    </button>
+                </div>
+
+                <!-- ABA: PEDIDOS -->
+                <div class="admin-tab" id="tab-orders">
+                    <button class="btn-back-menu" onclick="openAdminTab('tab-admin-home')"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                    <h3 style="font-size: 1rem; margin-bottom: 6px;">📦 Pedidos & Confirmação de Entrega</h3>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px;">Confirme aqui quando o produto chegar na casa do cliente.</p>
+                    <div id="adminOrdersContainer"></div>
+                </div>
+
+                <!-- ABA: ATENDENTES -->
+                <div class="admin-tab" id="tab-attendants">
+                    <button class="btn-back-menu" onclick="openAdminTab('tab-admin-home')"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">👥 Atendentes da Loja</h3>
+                    
+                    <form onsubmit="addNewAttendant(event)" style="margin-bottom: 16px; background: #fff; padding: 14px; border-radius: 12px; border: 1px solid var(--accent-warm);">
+                        <div class="form-group">
+                            <label>Nome do Atendente *</label>
+                            <input type="text" id="attendantNameInput" required placeholder="Ex: Pamela, Bruno...">
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp (com DDD) *</label>
+                            <input type="number" id="attendantPhoneInput" required value="5581985576281">
+                        </div>
+                        <button type="submit" class="btn-primary-admin">+ Adicionar Atendente</button>
+                    </form>
+
+                    <div id="adminAttendantsContainer"></div>
+                </div>
+
+                <!-- ABA: CADASTRAR PRODUTO -->
+                <div class="admin-tab" id="tab-new-product">
+                    <button class="btn-back-menu" onclick="openAdminTab('tab-admin-home')"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">➕ Cadastrar Nova Joia (Visível para Todos)</h3>
+                    
+                    <form id="newProductForm" onsubmit="saveNewProduct(event)">
+                        <div class="form-group">
+                            <label>Nome da Joia *</label>
+                            <input type="text" id="formProdName" required placeholder="Ex: Anel Solitário Cravejado 925">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label>Preço (R$) *</label>
+                                <input type="number" step="0.01" id="formProdPrice" required placeholder="129.90">
+                            </div>
+                            <div class="form-group">
+                                <label>Categoria *</label>
+                                <select id="formProdCat" required></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Foto do Celular / Computador (Compactada Automático)</label>
+                            <input type="file" id="formProdFile" accept="image/*" onchange="previewSelectedImage(event)" style="padding: 6px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ou Link Direto da Foto (URL)</label>
+                            <input type="url" id="formProdUrl" placeholder="https://exemplo.com/foto.jpg">
+                        </div>
+
+                        <div id="imagePreviewContainer" style="display:none; margin-bottom:12px; text-align:center;">
+                            <img id="imagePreview" style="max-height: 110px; border-radius: 10px; border: 1px solid var(--accent-warm);">
+                        </div>
+
+                        <button type="submit" id="btnSubmitProduct" class="btn-primary-admin">Salvar e Publicar na Nuvem</button>
+                    </form>
+                </div>
+
+                <!-- ABA: GERENCIAR JOIAS -->
+                <div class="admin-tab" id="tab-manage-products">
+                    <button class="btn-back-menu" onclick="openAdminTab('tab-admin-home')"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">💎 Joias no Catálogo</h3>
+                    <div id="adminProductsContainer"></div>
+                </div>
+
+                <!-- ABA: GERENCIAR CATEGORIAS -->
+                <div class="admin-tab" id="tab-categories">
+                    <button class="btn-back-menu" onclick="openAdminTab('tab-admin-home')"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                    <h3 style="font-size: 1rem; margin-bottom: 12px;">🏷️ Categorias</h3>
+                    <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                        <input type="text" id="newCategoryInput" placeholder="Nova categoria..." style="flex:1; padding: 11px; border-radius: 10px; border: 1px solid var(--accent-warm);">
+                        <button onclick="addNewCategory()" class="btn-primary-admin" style="width: auto; margin: 0; padding: 0 16px;">+ Adicionar</button>
+                    </div>
+                    <div id="adminCategoriesContainer"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toastMessage">
+        <i class="fa-solid fa-circle-check" style="color: #2ECC71;"></i>
+        <span id="toastText">Ação realizada!</span>
+    </div>
+
+    <script>
+        /* CONFIGURAÇÕES GERAIS */
+        const OWNER_PHONE = "5581985576281"; // (81) 98557-6281
+        const ADMIN_PASS = "1007B";          // Senha do Dono
+
+        const defaultAttendants = [
+            { id: 1, name: "Pamela", phone: OWNER_PHONE },
+            { id: 2, name: "Késia", phone: OWNER_PHONE },
+            { id: 3, name: "Bruno", phone: OWNER_PHONE },
+            { id: 4, name: "Cauany", phone: OWNER_PHONE }
+        ];
+
+        const defaultCategories = ["Todos", "Anéis", "Colares", "Pulseiras", "Brincos", "Correntes", "Tornozeleiras"];
+        
+        const defaultProducts = [
+            { id: 1, name: "Anel Solitário Cravejado Prata 925", category: "Anéis", price: 139.90, img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&auto=format&fit=crop&q=80" },
+            { id: 2, name: "Colar Veneziana Ponto de Luz", category: "Colares", price: 169.00, img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&auto=format&fit=crop&q=80" },
+            { id: 3, name: "Pulseira Riviera Zircônias Luxo", category: "Pulseiras", price: 229.90, img: "https://images.unsplash.com/photo-1611591475155-4286fa7c2e7f?w=500&auto=format&fit=crop&q=80" },
+            { id: 4, name: "Brinco Argola Cravejada Dupla", category: "Brincos", price: 99.90, img: "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=500&auto=format&fit=crop&q=80" },
+            { id: 5, name: "Corrente Grumet Masculina 60cm", category: "Correntes", price: 279.00, img: "https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=500&auto=format&fit=crop&q=80" },
+            { id: 6, name: "Tornozeleira Bolinhas 925", category: "Tornozeleiras", price: 89.00, img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&auto=format&fit=crop&q=80" }
+        ];
+
+        /* ESTADO DA APLICAÇÃO */
+        let attendants = JSON.parse(localStorage.getItem('bl_attendants')) || defaultAttendants;
+        let categories = JSON.parse(localStorage.getItem('bl_categories')) || defaultCategories;
+        let products = JSON.parse(localStorage.getItem('bl_products')) || defaultProducts;
+        let orders = JSON.parse(localStorage.getItem('bl_orders')) || [];
+        let cart = JSON.parse(localStorage.getItem('bl_cart')) || [];
+        let activeCategory = "Todos";
+        let uploadedBase64Img = "";
+        let currentCheckoutPayload = null;
+
+        /* NUVEM GLOBAL V2 - SINCRONIZAÇÃO REAL ENTRE DONO E CLIENTES */
+        // O serviço usado aqui limita cada valor a ~1024 caracteres.
+        // Por isso os dados são divididos em vários pedaços. Também não usamos
+        // os dados locais de um cliente para sobrescrever automaticamente a nuvem.
+        const CLOUD_APP_KEY = "blpratas";
+        const CLOUD_PREFIX = "bl_pratas_v2";
+        const CLOUD_GET = `https://keyvalue.immanuel.co/api/KeyVal/GetValue/${CLOUD_APP_KEY}/`;
+        const CLOUD_SET = `https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${CLOUD_APP_KEY}/`;
+        const CLOUD_CHUNK_SIZE = 850;
+        let cloudBusy = false;
+        let cloudMeta = null;
+
+        const broadCast = ('BroadcastChannel' in window) ? new BroadcastChannel('bl_pratas_sync_channel_v2') : null;
+
+        // A API devolve o valor como JSON/string. Aqui removemos apenas essa
+        // camada externa; o conteúdo interno é interpretado pelo chamador.
+        function unwrapCloudValue(text) {
+            if (!text || text === 'null' || text === '""') return null;
+            try { return JSON.parse(text); } catch (_) { return text; }
+        }
+
+        async function cloudGet(key) {
+            const res = await fetch(CLOUD_GET + encodeURIComponent(key) + '?t=' + Date.now(), {
+                method: 'GET',
+                cache: 'no-store'
+            });
+            if (!res.ok) throw new Error('Falha ao ler a nuvem: ' + res.status);
+            return unwrapCloudValue(await res.text());
+        }
+
+        async function cloudSet(key, value) {
+            const stringValue = String(value);
+            if (stringValue.length > 1024) {
+                throw new Error('Valor maior que o limite da nuvem.');
+            }
+            const res = await fetch(CLOUD_SET + encodeURIComponent(key) + '/' + encodeURIComponent(stringValue), {
+                method: 'POST',
+                cache: 'no-store'
+            });
+            if (!res.ok) throw new Error('Falha ao salvar na nuvem: ' + res.status);
+            return true;
+        }
+
+        function splitCloudData(value) {
+            const text = typeof value === 'string' ? value : JSON.stringify(value);
+            const chunks = [];
+            for (let i = 0; i < text.length; i += CLOUD_CHUNK_SIZE) {
+                chunks.push(text.slice(i, i + CLOUD_CHUNK_SIZE));
+            }
+            return chunks.length ? chunks : [''];
+        }
+
+        async function cloudWriteDataset(name, value) {
+            const chunks = splitCloudData(value);
+            for (let i = 0; i < chunks.length; i++) {
+                await cloudSet(`${CLOUD_PREFIX}_${name}_${i}`, chunks[i]);
+            }
+            return chunks.length;
+        }
+
+        async function cloudReadDataset(name, count) {
+            if (!count) return null;
+            const chunks = [];
+            for (let i = 0; i < count; i++) {
+                const piece = await cloudGet(`${CLOUD_PREFIX}_${name}_${i}`);
+                if (piece === null || piece === undefined) throw new Error('Dados incompletos na nuvem.');
+                chunks.push(String(piece));
+            }
+            const text = chunks.join('');
+            return JSON.parse(text);
+        }
+
+        async function cloudReadMeta() {
+            const raw = await cloudGet(`${CLOUD_PREFIX}_meta`);
+            if (raw === null || raw === undefined || raw === '') return null;
+            if (typeof raw === 'object') return raw;
+            try { return JSON.parse(raw); } catch (_) { return null; }
+        }
+
+        async function cloudWriteMeta(meta) {
+            await cloudSet(`${CLOUD_PREFIX}_meta`, JSON.stringify(meta));
+            cloudMeta = meta;
+        }
+
+        function saveLocalMirror() {
+            localStorage.setItem('bl_products', JSON.stringify(products));
+            localStorage.setItem('bl_categories', JSON.stringify(categories));
+            localStorage.setItem('bl_attendants', JSON.stringify(attendants));
+            localStorage.setItem('bl_orders', JSON.stringify(orders));
+        }
+
+        function renderEverythingAfterCloudSync() {
+            renderCategories();
+            renderProducts();
+            if (document.getElementById('adminModal').classList.contains('active')) {
+                renderAdminProductsList();
+                renderAdminCategoriesList();
+                renderAdminAttendantsList();
+                renderAdminOrders();
+                refreshAdminMetrics();
+            }
+        }
+
+        // Salva SOMENTE o conjunto que realmente mudou.
+        // Isso evita que um celular de cliente sobrescreva os produtos do dono.
+        async function syncCloudDataset(name) {
+            if (cloudBusy) return false;
+            cloudBusy = true;
+            try {
+                let value;
+                if (name === 'products') value = products;
+                else if (name === 'categories') value = categories;
+                else if (name === 'attendants') value = attendants;
+                else if (name === 'orders') value = orders;
+                else throw new Error('Conjunto inválido.');
+
+                const count = await cloudWriteDataset(name, value);
+                const meta = (cloudMeta && typeof cloudMeta === 'object') ? { ...cloudMeta } : {};
+                meta[name] = count;
+                meta.lastUpdated = Date.now();
+                await cloudWriteMeta(meta);
+                saveLocalMirror();
+                if (broadCast) broadCast.postMessage({ type: 'SYNC_LOCAL' });
+                updateCloudStatus(true);
+                return true;
+            } catch (err) {
+                console.warn('Erro ao publicar na nuvem:', err);
+                updateCloudStatus(false);
+                return false;
+            } finally {
+                cloudBusy = false;
+            }
+        }
+
+        // Publicação completa usada somente pelo botão de sincronização do painel.
+        async function syncGlobalCloud() {
+            if (cloudBusy) return false;
+            cloudBusy = true;
+            try {
+                const nextMeta = {
+                    products: await cloudWriteDataset('products', products),
+                    categories: await cloudWriteDataset('categories', categories),
+                    attendants: await cloudWriteDataset('attendants', attendants),
+                    orders: await cloudWriteDataset('orders', orders),
+                    lastUpdated: Date.now()
+                };
+                await cloudWriteMeta(nextMeta);
+                saveLocalMirror();
+                if (broadCast) broadCast.postMessage({ type: 'SYNC_LOCAL' });
+                updateCloudStatus(true);
+                return true;
+            } catch (err) {
+                console.warn('Erro na sincronização completa:', err);
+                updateCloudStatus(false);
+                return false;
+            } finally {
+                cloudBusy = false;
+            }
+        }
+
+        // Baixa os dados publicados pelo dono/cliente sem nunca publicar dados locais automaticamente.
+        async function fetchGlobalCloud() {
+            if (cloudBusy) return;
+            try {
+                const meta = await cloudReadMeta();
+                if (!meta || typeof meta !== 'object') {
+                    // Nuvem ainda sem dados: mantém os dados locais/defaults.
+                    updateCloudStatus(true);
+                    return;
+                }
+                cloudMeta = meta;
+
+                let shouldRender = false;
+                if (meta.products) {
+                    const data = await cloudReadDataset('products', Number(meta.products));
+                    if (Array.isArray(data) && JSON.stringify(data) !== JSON.stringify(products)) {
+                        products = data;
+                        localStorage.setItem('bl_products', JSON.stringify(products));
+                        shouldRender = true;
+                    }
+                }
+                if (meta.categories) {
+                    const data = await cloudReadDataset('categories', Number(meta.categories));
+                    if (Array.isArray(data) && JSON.stringify(data) !== JSON.stringify(categories)) {
+                        categories = data;
+                        localStorage.setItem('bl_categories', JSON.stringify(categories));
+                        shouldRender = true;
+                    }
+                }
+                if (meta.attendants) {
+                    const data = await cloudReadDataset('attendants', Number(meta.attendants));
+                    if (Array.isArray(data) && JSON.stringify(data) !== JSON.stringify(attendants)) {
+                        attendants = data;
+                        localStorage.setItem('bl_attendants', JSON.stringify(attendants));
+                        shouldRender = true;
+                    }
+                }
+                if (meta.orders) {
+                    const data = await cloudReadDataset('orders', Number(meta.orders));
+                    if (Array.isArray(data) && JSON.stringify(data) !== JSON.stringify(orders)) {
+                        orders = data;
+                        localStorage.setItem('bl_orders', JSON.stringify(orders));
+                        shouldRender = true;
+                    }
+                }
+
+                if (shouldRender) renderEverythingAfterCloudSync();
+                updateCloudStatus(true);
+            } catch (err) {
+                console.warn('Erro ao baixar dados da nuvem:', err);
+                updateCloudStatus(false);
+            }
+        }
+
+        function updateCloudStatus(isOnline) {
+            const txt = document.getElementById('cloudStatusText');
+            if (!txt) return;
+            txt.innerText = isOnline ? 'Ao Vivo' : 'Offline';
+            txt.style.color = isOnline ? '#27AE60' : '#E67E22';
+        }
+
+        function manualSyncPrompt() {
+            fetchGlobalCloud();
+            showToast('Atualizando dados da nuvem...');
+        }
+
+        async function forceCloudFullSync() {
+            const ok = await syncGlobalCloud();
+            showToast(ok ? 'Banco de dados completo publicado na nuvem!' : 'Não foi possível publicar. Tente novamente.');
+        }
+
+        function loadFromLocalCache() {
+            products = JSON.parse(localStorage.getItem('bl_products')) || defaultProducts;
+            categories = JSON.parse(localStorage.getItem('bl_categories')) || defaultCategories;
+            attendants = JSON.parse(localStorage.getItem('bl_attendants')) || defaultAttendants;
+            orders = JSON.parse(localStorage.getItem('bl_orders')) || [];
+            renderEverythingAfterCloudSync();
+        }
+
+        function syncStorage() {
+            localStorage.setItem('bl_cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+
+        /* INICIALIZAÇÃO */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            updateCartBadge();
+            fetchGlobalCloud();
+            // Atualiza os clientes periodicamente, mas nunca envia o cache local para a nuvem.
+            setInterval(fetchGlobalCloud, 8000);
+        });
+
+        /* CATEGORIAS */
+        function renderCategories() {
+            const bar = document.getElementById('categoriesBar');
+            bar.innerHTML = categories.map(cat => `
+                <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">
+                    ${cat}
+                </button>
+            `).join('');
+
+            const sel = document.getElementById('formProdCat');
+            if(sel) {
+                sel.innerHTML = categories.filter(c => c !== "Todos").map(c => `<option value="${c}">${c}</option>`).join('');
+            }
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        /* PRODUTOS */
+        function renderProducts(itemsToRender = null) {
+            const grid = document.getElementById('productsDisplay');
+            let list = itemsToRender || (activeCategory === "Todos" ? products : products.filter(p => p.category === activeCategory));
+
+            if(list.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align:center; padding: 50px 20px; color:var(--text-muted);">
+                        <i class="fa-solid fa-gem" style="font-size: 2.2rem; opacity: 0.3; margin-bottom: 10px;"></i>
+                        <p>Nenhuma joia encontrada nesta categoria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => `
+                <div class="product-card">
+                    <span class="product-badge">Prata 925</span>
+                    <div class="img-wrap">
+                        <img src="${item.img}" alt="${item.name}" class="product-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&auto=format&fit=crop&q=80'">
+                    </div>
+                    <div class="product-info">
+                        <div class="prod-cat">${item.category}</div>
+                        <h3 class="prod-title">${item.name}</h3>
+                        <div class="prod-price">R$ ${Number(item.price).toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <button class="btn-add-cart" onclick="addToCart(${item.id})">
+                        <i class="fa-solid fa-bag-shopping"></i> Adicionar à Sacola
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleSearch() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            if(!q) return renderProducts();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+            renderProducts(filtered);
+        }
+
+        /* SACOLA */
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            if(open) {
+                renderCartDrawer();
+                drawer.classList.add('active');
+            } else {
+                drawer.classList.remove('active');
+            }
+        }
+
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if(!prod) return;
+            const exist = cart.find(i => i.id === productId);
+            if(exist) exist.qty += 1;
+            else cart.push({ ...prod, qty: 1 });
+
+            syncStorage();
+            showToast(`"${prod.name}" adicionado!`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if(item) {
+                item.qty += delta;
+                if(item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+            }
+            syncStorage();
+            renderCartDrawer();
+        }
+
+        function updateCartBadge() {
+            const total = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cartCountBadge').innerText = total;
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cartItemsList');
+            const footer = document.getElementById('cartFooterArea');
+            const totalEl = document.getElementById('cartTotalPrice');
+
+            if(cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding: 45px 10px; color:var(--text-muted);">
+                        <i class="fa-solid fa-bag-shopping" style="font-size: 2.5rem; opacity: 0.25; margin-bottom: 10px;"></i>
+                        <p>Sua sacola está vazia.</p>
+                    </div>
+                `;
+                footer.style.display = "none";
+                return;
+            }
+
+            footer.style.display = "block";
+            let total = 0;
+
+            container.innerHTML = cart.map(item => {
+                total += item.price * item.qty;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.img}" onerror="this.src='https://placehold.co/100x100?text=BL'">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</span>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateCartQty(${item.id}, -1)">-</button>
+                            <span style="font-size:0.85rem; font-weight:700;">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateCartQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        /* FINALIZAÇÃO & ATENDENTES */
+        function generateOrderCode() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let code = "BL";
+            for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+            return code;
+        }
+
+        function openAttendantModal() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const payment = document.getElementById('custPayment').value;
+
+            if(!name || !phone || !address) {
+                alert("Por favor, informe seu Nome, WhatsApp e Endereço de entrega completo.");
+                return;
+            }
+
+            if(cart.length === 0) return;
+
+            const orderCode = generateOrderCode();
+            const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const totalItemsCount = cart.reduce((acc, i) => acc + i.qty, 0);
+
+            currentCheckoutPayload = {
+                orderCode,
+                name,
+                phone,
+                address,
+                payment,
+                total,
+                totalItemsCount,
+                items: [...cart],
+                date: new Date().toLocaleDateString('pt-BR') + ' às ' + new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})
+            };
+
+            document.getElementById('modalOrderCode').innerText = orderCode;
+            document.getElementById('modalCustomerName').innerText = name;
+            document.getElementById('modalTotalItems').innerText = totalItemsCount;
+            document.getElementById('modalTotalPrice').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+            renderAttendantsModalList();
+
+            toggleCart(false);
+            document.getElementById('attendantModal').classList.add('active');
+        }
+
+        function renderAttendantsModalList() {
+            const container = document.getElementById('attendantsContainer');
+            container.innerHTML = attendants.map(att => `
+                <button class="attendant-btn" onclick="sendOrderToAttendant('${att.name}', '${att.phone || OWNER_PHONE}')">
+                    <div class="attendant-btn-left">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <div class="attendant-info">
+                            <h4>${att.name}</h4>
+                            <span>Enviar pedido</span>
+                        </div>
+                    </div>
+                    <div class="attendant-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function sendOrderToAttendant(attendantName, attendantPhone) {
+            if(!currentCheckoutPayload) return;
+
+            const data = currentCheckoutPayload;
+
+            const newOrder = {
+                id: data.orderCode,
+                date: data.date,
+                attendant: attendantName,
+                customer: {
+                    name: data.name,
+                    phone: data.phone,
+                    address: data.address,
+                    payment: data.payment
+                },
+                items: data.items,
+                total: data.total,
+                status: "⏳ Aguardando Verificação"
+            };
+
+            orders.unshift(newOrder);
+            syncCloudDataset('orders');
+            syncStorage();
+
+            let msg = `💎 *NOVO PEDIDO - BL PRATAS* 💎\n`;
+            msg += `*Código do Pedido:* ${data.orderCode}\n`;
+            msg += `*Atendente:* ${attendantName}\n`;
+            msg += `*Data:* ${data.date}\n\n`;
+            msg += `👤 *DADOS DO CLIENTE:*\n`;
+            msg += `• *Nome:* ${data.name}\n`;
+            msg += `• *WhatsApp:* ${data.phone}\n`;
+            msg += `• *Endereço de Entrega:* ${data.address}\n`;
+            msg += `• *Pagamento:* ${data.payment}\n\n`;
+            msg += `🛍️ *JOIAS PEDIDAS:*\n`;
+
+            data.items.forEach(item => {
+                msg += `▪ ${item.qty}x ${item.name} - R$ ${(item.price * item.qty).toFixed(2)}\n`;
+            });
+
+            msg += `\n💰 *VALOR TOTAL: R$ ${data.total.toFixed(2)}*\n\n`;
+            msg += `_Olá ${attendantName}! Gostaria de finalizar meu pedido e combinar a entrega._`;
+
+            cart = [];
+            syncStorage();
+            closeModal('attendantModal');
+
+            const url = `https://wa.me/${attendantPhone}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        /* PAINEL DO DONO */
+        function openAdminSecurity() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('adminPassInput').value = "";
+        }
+
+        function verifyAdminPassword() {
+            const pass = document.getElementById('adminPassInput').value.trim();
+            if(pass === ADMIN_PASS) {
+                closeModal('loginModal');
+                document.getElementById('adminModal').classList.add('active');
+                openAdminTab('tab-admin-home');
+                refreshAdminMetrics();
+            } else {
+                alert("Senha incorreta!");
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function openAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            if(tabId === 'tab-orders') renderAdminOrders();
+            if(tabId === 'tab-attendants') renderAdminAttendantsList();
+            if(tabId === 'tab-manage-products') renderAdminProductsList();
+            if(tabId === 'tab-categories') renderAdminCategoriesList();
+            if(tabId === 'tab-admin-home') refreshAdminMetrics();
+        }
+
+        function refreshAdminMetrics() {
+            document.getElementById('kpiOrders').innerText = orders.length;
+            document.getElementById('kpiProducts').innerText = products.length;
+            const deliveredRevenue = orders
+                .filter(o => o.status && o.status.includes("Confirmado pelo Dono"))
+                .reduce((acc, o) => acc + o.total, 0);
+            document.getElementById('kpiRevenue').innerText = `R$ ${deliveredRevenue.toFixed(0)}`;
+        }
+
+        /* GESTÃO DE PEDIDOS */
+        function renderAdminOrders() {
+            const container = document.getElementById('adminOrdersContainer');
+            if(orders.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">Nenhum pedido registrado.</p>`;
+                return;
+            }
+
+            container.innerHTML = orders.map(ord => {
+                let badgeClass = "status-pending";
+                if(ord.status.includes("Saiu para Entrega")) badgeClass = "status-transit";
+                if(ord.status.includes("Confirmado pelo Dono")) badgeClass = "status-delivered";
+                if(ord.status.includes("Sem Estoque") || ord.status.includes("Cancelado")) badgeClass = "status-rejected";
+
+                const clientPhoneClean = ord.customer.phone.replace(/\D/g, '');
+                const msgSaiuEntrega = encodeURIComponent(`Olá ${ord.customer.name}! Seu pedido ${ord.id} da BL PRATAS está a caminho do seu endereço: ${ord.customer.address} 🛵📦!`);
+                const msgEntregueSucesso = encodeURIComponent(`Olá ${ord.customer.name}! Confirmamos a entrega do seu pedido ${ord.id} na sua casa! ✨ Muito obrigado pela preferência e aproveite suas joias em Prata 925! 💎`);
+
+                return `
+                    <div class="order-card-admin">
+                        <div class="order-head">
+                            <div>
+                                <strong style="font-size:0.95rem; color:var(--accent-dark);">${ord.id}</strong>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">${ord.date} • Atendente: <b>${ord.attendant || 'Pamela'}</b></div>
+                            </div>
+                            <span class="order-status-badge ${badgeClass}">${ord.status}</span>
+                        </div>
+                        
+                        <div style="font-size:0.83rem; line-height:1.4; margin-bottom:8px;">
+                            <strong>Cliente:</strong> ${ord.customer.name} | <strong>Zap:</strong> ${ord.customer.phone}<br>
+                            <strong>📍 Endereço de Entrega:</strong> ${ord.customer.address}<br>
+                            <strong>💳 Forma de Pagamento:</strong> ${ord.customer.payment}
+                        </div>
+
+                        <div style="background:#FAF7F2; padding:10px; border-radius:10px; border:1px solid var(--accent-warm); font-size:0.8rem;">
+                            <strong>Joias do Pedido:</strong>
+                            ${ord.items.map(i => `<div>• ${i.qty}x ${i.name} (R$ ${i.price.toFixed(2)})</div>`).join('')}
+                            <div style="margin-top:5px; font-weight:800; font-size:0.92rem; color:var(--accent-dark);">Total: R$ ${ord.total.toFixed(2)}</div>
+                        </div>
+
+                        <div class="order-stock-actions">
+                            <button class="btn-status-act btn-act-transit" onclick="updateOrderStatus('${ord.id}', '🛵 Saiu para Entrega')">
+                                <i class="fa-solid fa-motorcycle"></i> Saiu para Entrega
+                            </button>
+
+                            <button class="btn-status-act btn-act-confirm-delivery" onclick="updateOrderStatus('${ord.id}', '✅ Produto Entregue & Confirmado pelo Dono')">
+                                <i class="fa-solid fa-house-circle-check"></i> Confirmar Chegada na Casa do Cliente
+                            </button>
+
+                            <button class="btn-status-act btn-act-reject" onclick="updateOrderStatus('${ord.id}', '❌ Sem Estoque / Cancelado')">
+                                <i class="fa-solid fa-ban"></i> Cancelar
+                            </button>
+
+                            <a href="https://wa.me/55${clientPhoneClean}?text=${msgSaiuEntrega}" target="_blank" class="btn-status-act btn-act-whatsapp">
+                                <i class="fa-brands fa-whatsapp"></i> Avisar que Saiu
+                            </a>
+                            <a href="https://wa.me/55${clientPhoneClean}?text=${msgEntregueSucesso}" target="_blank" class="btn-status-act btn-act-whatsapp" style="background:#128C7E;">
+                                <i class="fa-brands fa-whatsapp"></i> Agradecer Entrega
+                            </a>
+
+                            <button onclick="deleteOrder('${ord.id}')" style="background:#FAF0F0; border:1px solid #F5C6CB; color:#C0392B; padding:6px 10px; border-radius:8px; font-size:0.75rem; cursor:pointer; margin-left:auto;">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const order = orders.find(o => o.id === orderId);
+            if(order) {
+                order.status = newStatus;
+                syncCloudDataset('orders');
+                renderAdminOrders();
+                refreshAdminMetrics();
+                showToast(`Status atualizado: ${newStatus}`);
+            }
+        }
+
+        function deleteOrder(orderId) {
+            if(confirm("Deseja apagar este pedido?")) {
+                orders = orders.filter(o => o.id !== orderId);
+                syncCloudDataset('orders');
+                renderAdminOrders();
+                refreshAdminMetrics();
+            }
+        }
+
+        /* GESTÃO DE ATENDENTES */
+        function renderAdminAttendantsList() {
+            const container = document.getElementById('adminAttendantsContainer');
+            container.innerHTML = attendants.map(att => `
+                <div class="admin-item-row">
+                    <div>
+                        <strong style="font-size:0.88rem;">${att.name}</strong><br>
+                        <span style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-brands fa-whatsapp"></i> +${att.phone}</span>
+                    </div>
+                    <button onclick="deleteAttendant(${att.id})" style="background:none; border:none; color:var(--status-rejected); cursor:pointer; font-size:1rem;">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addNewAttendant(e) {
+            e.preventDefault();
+            const name = document.getElementById('attendantNameInput').value.trim();
+            let phone = document.getElementById('attendantPhoneInput').value.replace(/\D/g, '') || OWNER_PHONE;
+
+            if(!name) return;
+
+            attendants.push({ id: Date.now(), name, phone });
+            syncCloudDataset('attendants');
+            renderAdminAttendantsList();
+            e.target.reset();
+            document.getElementById('attendantPhoneInput').value = OWNER_PHONE;
+            showToast("Atendente adicionado!");
+        }
+
+        function deleteAttendant(id) {
+            if(attendants.length <= 1) {
+                alert("Mantenha ao menos 1 atendente ativo.");
+                return;
+            }
+            if(confirm("Deseja remover este atendente?")) {
+                attendants = attendants.filter(a => a.id !== id);
+                syncCloudDataset('attendants');
+                renderAdminAttendantsList();
+                showToast("Atendente removido!");
+            }
+        }
+
+        /* CADASTRO DE JOIAS COM COMPRESSÃO ULTRA-LEVE */
+        function previewSelectedImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const maxDim = 500; // Redimensiona para ser super leve e salvar na nuvem
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > height) {
+                            if (width > maxDim) {
+                                height *= maxDim / width;
+                                width = maxDim;
+                            }
+                        } else {
+                            if (height > maxDim) {
+                                width *= maxDim / height;
+                                height = maxDim;
+                            }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        uploadedBase64Img = canvas.toDataURL('image/jpeg', 0.70);
+                        document.getElementById('imagePreview').src = uploadedBase64Img;
+                        document.getElementById('imagePreviewContainer').style.display = "block";
+                    };
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function saveNewProduct(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitProduct');
+            btn.disabled = true;
+            btn.innerText = "Salvando na Nuvem...";
+
+            const name = document.getElementById('formProdName').value.trim();
+            const price = parseFloat(document.getElementById('formProdPrice').value);
+            const category = document.getElementById('formProdCat').value;
+            const urlInput = document.getElementById('formProdUrl').value.trim();
+
+            const finalImg = uploadedBase64Img || urlInput || "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&auto=format&fit=crop&q=80";
+
+            const newProd = {
+                id: Date.now(),
+                name,
+                price,
+                category,
+                img: finalImg
+            };
+
+            products.unshift(newProd);
+            
+            // Publica instantaneamente para TODOS os clientes no ar
+            const published = await syncCloudDataset('products');
+            if (!published) {
+                products = products.filter(p => p.id !== newProd.id);
+                btn.disabled = false;
+                btn.innerText = "Salvar e Publicar na Nuvem";
+                showToast("Não foi possível publicar. Verifique a internet e tente novamente.");
+                return;
+            }
+            renderProducts();
+            
+            document.getElementById('newProductForm').reset();
+            uploadedBase64Img = "";
+            document.getElementById('imagePreviewContainer').style.display = "none";
+
+            btn.disabled = false;
+            btn.innerText = "Salvar e Publicar na Nuvem";
+
+            showToast("💎 Joia publicada para todos os clientes!");
+            openAdminTab('tab-manage-products');
+        }
+
+        function renderAdminProductsList() {
+            const container = document.getElementById('adminProductsContainer');
+            if(products.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Nenhuma joia cadastrada.</p>`;
+                return;
+            }
+
+            container.innerHTML = products.map(p => `
+                <div class="admin-item-row">
+                    <img src="${p.img}" style="width:42px; height:42px; border-radius:8px; object-fit:cover;">
+                    <div style="flex:1; font-size:0.82rem;">
+                        <strong>${p.name}</strong><br>
+                        <span style="color:var(--text-muted);">${p.category} • R$ ${Number(p.price).toFixed(2)}</span>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})" style="background:none; border:none; color:var(--status-rejected); cursor:pointer; font-size:1.05rem;">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Excluir esta joia do catálogo de todos os clientes?")) {
+                products = products.filter(p => p.id !== id);
+                syncCloudDataset('products');
+                renderProducts();
+                renderAdminProductsList();
+                refreshAdminMetrics();
+                showToast("Joia removida da nuvem!");
+            }
+        }
+
+        /* CATEGORIAS */
+        function renderAdminCategoriesList() {
+            const container = document.getElementById('adminCategoriesContainer');
+            container.innerHTML = categories.filter(c => c !== "Todos").map(cat => `
+                <div class="admin-item-row">
+                    <span style="font-weight:600; font-size:0.85rem;">${cat}</span>
+                    <button onclick="deleteCategory('${cat}')" style="background:none; border:none; color:var(--status-rejected); cursor:pointer;">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addNewCategory() {
+            const val = document.getElementById('newCategoryInput').value.trim();
+            if(val && !categories.includes(val)) {
+                categories.push(val);
+                syncCloudDataset('categories');
+                renderCategories();
+                renderAdminCategoriesList();
+                document.getElementById('newCategoryInput').value = "";
+                showToast("Categoria adicionada e propagada!");
+            }
+        }
+
+        function deleteCategory(cat) {
+            if(confirm(`Excluir categoria "${cat}"?`)) {
+                categories = categories.filter(c => c !== cat);
+                syncCloudDataset('categories');
+                renderCategories();
+                renderAdminCategoriesList();
+                showToast("Categoria removida!");
+            }
+        }
+
+        /* TOAST */
+        function showToast(text) {
+            const toast = document.getElementById('toastMessage');
+            document.getElementById('toastText').innerText = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+    </script>
+</body>
+</html>
